@@ -1,1 +1,30 @@
-Welcome to the Versiebeheer-simulator wiki!
+# Versiebeheer-simulator
+De Versiebeheer-simulator laat zien hoe het [STOP](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/)-versiebeheer gebruikt kan worden in de keten van adviesbureaus, bevoegd gezagen, landelijke voorzieningen en hun afnemers.
+
+De simulator is een Python script dat toegepast wordt op een set invoerbestanden. Het resultaat is een interactieve webpagina waarin getoond wordt hoe de keten met de informatie uit de bestanden om kan gaan. De simulator laat de mogelijkheden uit het STOP versiebeheer zien. Bij het implementeren van STOP kunnen de verschillende systemen voor een andere aanpak kiezen of aanvullende eisen stellen.
+
+## Installatie
+De simulator is beschikbaar via de [repository](../). Daar staan ook de instructies om de simulator te installeren.
+
+## Gebruik
+Bij het uitpakken van het [download.zip](download.zip) bestand wordt een map `mijn voorbeelden` gemaakt.
+
+Maak in `mijn voorbeelden` een nieuw map aan (bijvoorbeeld `eerste_scenario`) en plaats daarin de invoerbestanden voor het scenario. Voor een beschrijving van de invoerbestanden zie:
+- Simulatie van bevoegd gezag software
+- Simulatie van de LVBB
+- Simulatie van een afnemer van de LVBB
+
+Voer daarna de simulator uit:
+- Windows:
+    - Start `voer_simulator_uit_voor_mijn_voorbeelden.bat`
+- MacOS/Unix:
+    - Open de Terminal applicatie in de directory
+    - Ga naar de directory waarin `mijn voorbeelden` staat
+    - Voer `sh voer_simulator_uit_voor_mijn_voorbeelden.bat.sh` uit
+
+Het Windows script kan ook gebruikt worden om de simulator voor een enkel voorbeeld te draaien, bijvoorbeeld::
+- Open een Command Prompt
+- Ga naar de directory waarin `mijn voorbeelden` staat
+- Voer `voer_simulator_uit_voor_mijn_voorbeelden.bat 'mijn voorbeelden\eerste_scenario'` uit
+
+In [Simulator uitvoeren](Simulator-uitvoeren) is beschreven hoe de simulator direct (zonder dit script) gebruikt kan worden.
