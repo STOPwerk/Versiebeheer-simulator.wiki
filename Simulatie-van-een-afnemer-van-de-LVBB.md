@@ -2,7 +2,7 @@ STOP kent drie manieren waarop een systeem dat de geconsolideerde regelgeving va
 
 De drie manieren zijn:
 
-* **[Proefversie](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/cons_xsd_Element_cons_Proefversie.html)**: de non-STOP-annotatie wordt uitgewisseld samen met de regelingversie/informatieobjectversie. Om de annotatieversie te vinden voor een regelingversie/informatieobjectversie waarbij geen annotatieversie uitgeiwsseld wordt, wordt de informatie uit de [proefversie](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/cons_xsd_Element_cons_Proefversie.html) gebruikt.
+* **[Proefversie](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/cons_xsd_Element_cons_Proefversie.html)**: de non-STOP-annotatie wordt uitgewisseld samen met de regelingversie/informatieobjectversie. Om de annotatieversie te vinden voor een regelingversie/informatieobjectversie waarbij geen annotatieversie uitgewisseld wordt, wordt de informatie uit de [proefversie](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/cons_xsd_Element_cons_Proefversie.html) gebruikt.
 * **Toestand**: bij de annotatie worden de [inwerkingtredingsdoelen](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/cons_xsd_Element_cons_inwerkingtredingsdoel.html) van de toestand van de regeling/informatieobject gespecificeerd waar de annotatie voor opgesteld is. Als voor een toestand geen annotatieversie is opgegeven, dan is de annotatieversie van de voorgaande toestand nog van toepassing.
 * **Doel** of wijzigingsproject: voor de annotatie wordt een enkel doel gespecificeerd dat in de [inwerkingtredingsdoelen](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/cons_xsd_Element_cons_inwerkingtredingsdoel.html) moet voorkomen van de toestand waarvoor de annotatieversie is bedoeld. Als voor een toestand geen annotatieversie is opgegeven, dan is de annotatieversie van de voorgaande toestand nog van toepassing.
 
@@ -26,7 +26,7 @@ Een non-STOP-annotatie die via de inwerkingtredingsdoelen wordt gesynchroniseerd
 {
     "Annotatie": "<naam>",
     "Synchronisatie": "Toestand" / "Doel",
-    "Instrument": "<workId van het isntrument waar de annotatie bijhoort>"
+    "Instrument": "<workId van het instrument waar de annotatie bij hoort>"
     "Uitwisselingen": [
         { "UitgewisseldOp": "<tijdstip van uitwisseling>", "Doelen": ["<identificatie van doel>"], "Beschrijving": "..." },
         { "UitgewisseldOp": "<tijdstip van uitwisseling>", "Doelen": ["<identificatie van doel>", ...], "Beschrijving": "..." },
@@ -37,7 +37,7 @@ Een non-STOP-annotatie die via de inwerkingtredingsdoelen wordt gesynchroniseerd
 met:
 * `Annotatie` is een korte naam voor de annotatie die gebruikt wordt om in de resultaatpagina de annotatie aan te duiden.
 * `Synchronisatie` geeft aan op welke manier de synchronisatie uitgevoerd moet worden: door een match op de `Toestand` of op een enkel `Doel`.
-* `Instrument` is het work-ID van de regeling of informatieobject waar de annotatie bijhoort. Het instrument moet terugkomen in de consolidatie-informatie modules van het scenario.
+* `Instrument` is het work-ID van de regeling of informatieobject waar de annotatie bij hoort. Het instrument moet terugkomen in de consolidatie-informatie modules van het scenario.
 * `Uitwisselingen` is een array met uitwisselingen waarin een versie van de annotatie is meegeleverd:
     * `UitgewisseldOp` is het tijdstip van de uitwisseling.
     * `Doelen` zijn de doelen (bij `Toestand`) of het enkele doel (bij `Doel`) die gelijk moeten zijn (bij `Toestand`) of voor moet komen (bij `Doel`) in de inwerkingtredingsdoelen van de toestand waar de annotatieversie voor is opgesteld.
