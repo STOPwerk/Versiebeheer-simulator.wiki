@@ -8,7 +8,7 @@ De Python code in deze map is een implementatie van de geautomatiseerde consolid
 
 ## Hoe werkt de applicatie?
 
-De applicatie scant (afhankelijk van de opties) één of meer directories. Als in een directory een XML bestand staat met als inhoud een STOP ConsolidatieInformatie module (uit imop-data.xsd), dan wordt de inhoud van de directory (en subdirectories daarvan) gezien als een scenario waarop de geautomatiseerde consolidatie losgelaten moet worden.
+De applicatie scant (afhankelijk van de opties) Ã©Ã©n of meer directories. Als in een directory een XML bestand staat met als inhoud een STOP ConsolidatieInformatie module (uit imop-data.xsd), dan wordt de inhoud van de directory (en subdirectories daarvan) gezien als een scenario waarop de geautomatiseerde consolidatie losgelaten moet worden.
 
 Het proces van geautomatiseerde consolidatie doorloopt de stappen:
 * Lees de ConsolidatieInformatie (.xml bestanden) en annotaties (.json bestanden) in
@@ -48,4 +48,4 @@ De Python applicatie maakt gebruik van een intern datamodel dat waar mogelijk ge
 
 Een deel van de code kan het ene deel van het datamodel afleiden uit het andere. De code daarvoor staat in Python bestanden waarvan de naam begint met *proces_*. Elk bestand bevat een klasse die de afleiding kan uitvoeren.
 
-[[Procesmodel.png|Procesmodel]]
+[[Dataflow.png|Procesmodel]]

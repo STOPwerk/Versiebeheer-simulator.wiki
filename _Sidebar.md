@@ -3,7 +3,7 @@
 **Simulatie**
 - [Bevoegd gezag](Simulatie-van-bevoegd-gezag-software)
 - [LVBB](Simulatie-van-de-lvbb)
-- [LVBB Afnemer](Simulatie-van-een-afnemer-van-de-lvbb)
+- [LVBB afnemer](Simulatie-van-een-afnemer-van-de-lvbb)
 
 **Uitvoeren**
 - [Simulator](Simulator-uitvoeren)
