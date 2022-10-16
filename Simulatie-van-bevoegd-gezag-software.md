@@ -255,3 +255,4 @@ waarbij:
 Bij publicatie via STOP versiebeheer bepaalt de simulator welke consolidatie-informatie uitgewisseld moet worden. Het is mogelijk om andere consolidatie-informatie in de simulatie te gebruiken door een XML-bestand met de STOP-module ConsolidatieInformatie in de map van het scenario te zetten. Het `gemaaktOp` tijdstip van die module moet overeenkomen met het `UitgevoerdOp` tijdstip van de actie. De informatie uit de STOP module wordt door de simulator gebruikt voor de geautomatiseerde consolidatie, en wordt ook verwerkt in de simulatie van het versiebeheer van het bevoegd gezag.
 
 Deze mogelijkheid dient ertoe om (als dat nodig is) een fout resultaat van de simulator te corrigeren. Het kan ook gebruikt worden om te zien wat het effect is de software van het beveogd gezag in speciale gevallen de consolidatie-informatie op een andere manier samenstelt dan de simulator dat doet.
+

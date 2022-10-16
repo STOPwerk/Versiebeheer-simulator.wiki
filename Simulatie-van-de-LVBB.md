@@ -78,3 +78,4 @@ met:
     * `GemaaktOp` is het tijdstip van de uitwisseling; deze moet overeenkomen met het tijdstip in een van de modules met consolidatie-informatie.
     * `Doelen` zijn de doelen waarvoor de annotatieversie is opgesteld; dit moet gelijk zijn aan de doelen van de [BeoogdeRegeling](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/data_xsd_Element_data_BeoogdeRegeling.html)/[BeoogdInformatieobject](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/data_xsd_Element_data_BeoogdInformatieobject.html) voor de instrumentversie waar de annotatieversie bij hoort.
     * `Beschrijving` is een korte beschrijving van de inhoud van de annotatieversie of van de reden waarom de annotatieversie is uitgewisseld.
+

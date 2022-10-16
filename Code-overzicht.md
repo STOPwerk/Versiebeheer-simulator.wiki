@@ -49,3 +49,4 @@ De Python applicatie maakt gebruik van een intern datamodel dat waar mogelijk ge
 Een deel van de code kan het ene deel van het datamodel afleiden uit het andere. De code daarvoor staat in Python bestanden waarvan de naam begint met *proces_*. Elk bestand bevat een klasse die de afleiding kan uitvoeren.
 
 [[Dataflow.png|Procesmodel]]
+

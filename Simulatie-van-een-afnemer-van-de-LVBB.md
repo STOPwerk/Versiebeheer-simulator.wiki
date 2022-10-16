@@ -42,3 +42,4 @@ met:
     * `UitgewisseldOp` is het tijdstip van de uitwisseling.
     * `Doelen` zijn de doelen (bij `Toestand`) of het enkele doel (bij `Doel`) die gelijk moeten zijn (bij `Toestand`) of voor moet komen (bij `Doel`) in de inwerkingtredingsdoelen van de toestand waar de annotatieversie voor is opgesteld.
     * `Beschrijving` is een korte beschrijving van de inhoud van de annotatieversie of van de reden waarom de annotatieversie is uitgewisseld.
+

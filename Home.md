@@ -35,3 +35,4 @@ Na het uitvoeren van de simulator wordt een webpagina geopend met een verslag va
 De uitkomst van de simulator wordt voor elke simulatie in het bestand `Simulator_Resultaat.html` in de map met invoerbestanden vastgelegd. Het is een op zichzelf staande interactieve webpagina; er zijn geen andere bestanden nodig om het resultaat te bekijken. In de pagina worden niet alleen de uitkomsten getoond, maar wordt ook uitgelegd hoe de uitkomsten berekend zijn. Tevens is er informatie over de bediening van de pagina opgenomen.
 
 Wie de uitleg in `Simulator_Resultaat.html` niet ver genoeg gaat en in detail wil weten hoe het werkt, kan de [uitleg](Code-overzicht) van de code en de [code](../blob/master/broncode/simulator) zelf raadplegen.
+
