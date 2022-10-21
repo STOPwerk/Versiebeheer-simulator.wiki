@@ -20,14 +20,14 @@ De acties die in een project kunnen voorkomen:
 
 | Actie | Beschrijving |
 | ----- | ------------ |
-| Nieuw doel | Richt het project zo in dat binnen een project gewerkt wordt aan instrumentversies voor een nieuw doel |
-| Download | Download de (nu of in de toekomst) geldende instrumentversies uit de LVBB (door een adviesbureau) |
-| Wijziging | Aanpassing van instrumentversies binnen een project, en/of het maken van een nieuw doel/branch binnen het project. |
-| Uitwisseling | Uitwisseling (van adviesbureau naar bevoegd gezag of omgekeerd) van bijgewerkte instrumentversies, die het bevoegd gezag (na eventuele aanpassing) zal opnemen in een besluit |
-| Overnemen gewijzigde regelgeving | Verwerken van wijzigingen in de (nu of in de toekomst) geldende regelgeving in de (bevroren) instrumentversies in een project. De simulator gebruikt daarvoor de bekendgemaakte regelgeving; overnemen van nog niet gepubliceerde instrumentversies wordt niet ondersteund. |
-| Overnemen aanpassingen | Overnemen van wijzigingen van een andere branch, ongeacht of de instrumentversies voor die branch al uitgewisseld zijn met andere systemen. De simulator gebruikt daarvoor de intern bekende instrumentversies.  |
-| Verwerking uitspraak rechter | Verwerken van een uitspraak van de rechter, waarbij het effect van de uitspraak alleen in de huidig geldende (en bekendgemaakte) regelgeving verwerkt wordt. |
-| Publicatie | De publicatie van een besluit, mededeling of revisie via de LVBB en/of de publicatie van instrumentversies via andere systemen. |
+| [Nieuw doel](#actie-nieuw-doel) | Richt het project zo in dat binnen een project gewerkt wordt aan instrumentversies voor een nieuw doel |
+| [Download](#actie-download) | Download de (nu of in de toekomst) geldende instrumentversies uit de LVBB (door een adviesbureau) |
+| [Wijziging](#actie-wijziging) | Aanpassing van instrumentversies binnen een project, en/of het maken van een nieuw doel/branch binnen het project. |
+| [Uitwisseling](#actie-uitwisseling) | Uitwisseling (van adviesbureau naar bevoegd gezag of omgekeerd) van bijgewerkte instrumentversies, die het bevoegd gezag (na eventuele aanpassing) zal opnemen in een besluit |
+| [Overnemen gewijzigde regelgeving](#actie-bijwerken-uitgangssituatie) | Verwerken van wijzigingen in de (nu of in de toekomst) geldende regelgeving in de (bevroren) instrumentversies in een project. De simulator gebruikt daarvoor de bekendgemaakte regelgeving; overnemen van nog niet gepubliceerde instrumentversies wordt niet ondersteund. |
+| [Overnemen aanpassingen](#actie-bijwerken-uitgangssituatie) | Overnemen van wijzigingen van een andere branch, ongeacht of de instrumentversies voor die branch al uitgewisseld zijn met andere systemen. De simulator gebruikt daarvoor de intern bekende instrumentversies.  |
+| [Verwerking uitspraak rechter](#actie-verwerking-uitspraak-rechter) | Verwerken van een uitspraak van de rechter, waarbij het effect van de uitspraak alleen in de huidig geldende (en bekendgemaakte) regelgeving verwerkt wordt. |
+| [Publicatie](#actie-publicatie) | De publicatie van een besluit, mededeling of revisie via de LVBB en/of de publicatie van instrumentversies via andere systemen. |
 
 ## Beperkingen van de simulator
 
@@ -49,7 +49,7 @@ Het scenario bestaat uit een map met invoerbestanden:
 De modules met consolidatie-informatie worden gezien als informatie die uit projecten komt die voor het scenario niet relevant zijn en daarom niet expliciet als project opgezet zijn. Bijvoorbeeld om eenvoudig een eerste reeks toestanden van een geconsolideerde regeling op te zetten die de projecten als uitgangspunt kunnen nemen. 
 
 ## Beschrijving van het scenario
-De beschrijving van het scenario wordt alleen gebruikt voor de weergave van de resultaten. Het maakt de resultaatpagina beter te begrijpen. De inhoud van het bestand heeft dezelfde indeling als de [beschrijving](#beschrijving-van-het-scenario) van een scenario voor de LVBB simulatie, maar slechts een beperkt aantal attributen zijn van belang voor de simulatie van het bevoegd gezag software:
+De beschrijving van het scenario wordt alleen gebruikt voor de weergave van de resultaten. Het maakt de resultaatpagina beter te begrijpen. De inhoud van het bestand heeft dezelfde indeling als de [beschrijving](Simulatie-van-de-lvbb#beschrijving-van-het-scenario) van een scenario voor de LVBB simulatie, maar slechts een beperkt aantal attributen zijn van belang voor de simulatie van het bevoegd gezag software:
 ```
 {
     "Beschrijving": "... beschrijving (html) ..."
