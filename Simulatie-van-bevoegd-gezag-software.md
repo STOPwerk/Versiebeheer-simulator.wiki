@@ -26,7 +26,6 @@ De acties die in een project kunnen voorkomen:
 | [Uitwisseling](#actie-uitwisseling) | Uitwisseling (van adviesbureau naar bevoegd gezag of omgekeerd) van bijgewerkte instrumentversies, die het bevoegd gezag (na eventuele aanpassing) zal opnemen in een besluit |
 | [Overnemen gewijzigde regelgeving](#actie-bijwerken-uitgangssituatie) | Verwerken van wijzigingen in de (nu of in de toekomst) geldende regelgeving in de (bevroren) instrumentversies in een project. De simulator gebruikt daarvoor de bekendgemaakte regelgeving; overnemen van nog niet gepubliceerde instrumentversies wordt niet ondersteund. |
 | [Overnemen aanpassingen](#actie-bijwerken-uitgangssituatie) | Overnemen van wijzigingen van een andere branch, ongeacht of de instrumentversies voor die branch al uitgewisseld zijn met andere systemen. De simulator gebruikt daarvoor de intern bekende instrumentversies.  |
-| [Verwerking uitspraak rechter](#actie-verwerking-uitspraak-rechter) | Verwerken van een uitspraak van de rechter, waarbij het effect van de uitspraak alleen in de huidig geldende (en bekendgemaakte) regelgeving verwerkt wordt. |
 | [Publicatie](#actie-publicatie) | De publicatie van een besluit, mededeling of revisie via de LVBB en/of de publicatie van instrumentversies via andere systemen. |
 
 ## Beperkingen van de simulator
@@ -101,6 +100,7 @@ De lijst met acties moet rekening houden met de beperkingen van de simulator:
 * De simulator valideert niet of het juridisch correct is wat een bevoegd gezag doet. Bij de specificatie van het project moet erop gelet worden dat de acties juridisch mogelijk zijn.
 
 ### Actie: Nieuw doel
+Maak een nieuw doel aan, d.w.z.  een nieuwe branch in het versiebeheer.
 ```
         { 
             "SoortActie": "Nieuw doel",
@@ -125,6 +125,7 @@ waarbij:
 `GebaseerdOp` is verplicht tenzij het project tot een nieuwe regeling leidt.
 
 ### Actie: Download
+Haal de op een bepaald moment geldige regeling/informatieobjecten op uit de LVBB.
 ```
         { 
             "SoortActie": "Download",
@@ -145,6 +146,7 @@ waarbij:
 * `Instrumenten`: de work-identificaties van elk instrument dat in de branch nodig is/bijgewerkt wordt. Er moet minimaal één instrument vermeld worden.
 
 ### Actie: Wijziging
+Geef aan dat er nieuwe versies zijn gemaakt van de instrumenten, en/of dat er (gewijzigde) informatie over de geldigheid is.
 ```
         { 
             "SoortActie": "Wijziging",
@@ -154,6 +156,7 @@ waarbij:
             "Instrumentversies": [
                 { "Instrumentversie": "<expression-identificatie>" },
                 { "JuridischUitgewerkt": "work-identificatie" },
+                { "OnbekendeVersie": "work-identificatie" },
                 ...
             ],
             "JuridischWerkendVanaf": "<datum>",
@@ -163,11 +166,14 @@ waarbij:
 waarbij:
 * `Doel`: de identificatie van het doel/branch waarvoor de wijzigingen zijn aangebracht.
 * `GeldigOp` is de datum waarop de regelgeving geldig is waarvan de instrumentversies gedownload moet worden. De datum moet groter of gelijk zijn aan de datum uit `UitgevoerdOp`.
-* `Instrumentversies`: voor elk instrument dat in de branch van het project bijgewerkt wordt: de status van dat instrument. Een instrument dat niet in deze actie gewijzigd wordt hoeft niet vermeld te worden. Er zijn twee mogelijke statussen:
+* `Instrumentversies` (optioneel): voor elk instrument dat in de branch van het project bijgewerkt wordt: de status van dat instrument. Een instrument dat niet in deze actie gewijzigd wordt hoeft niet vermeld te worden. Er zijn drie mogelijke statussen:
     * `Instrumentversie`: de versie van het instrument.
     * `JuridischUitgewerkt`: het instrument is juridisch uitgewerkt/ingetrokken.
-* `JuridischWerkendVanaf`: de datum waarop de wijzigingen voor het doel in werking treden. Laat dit weg als de datum nog niet bekend is.
-* `GeldigVanaf`: de datum waarop de wijzigingen voor het doel geldig worden. Laat dit weg als de datum (nog) niet bekend is of als `JuridischWerkendVanaf` niet bekend is.
+    * `OnbekendeVersie`: er is een nieuwe versie van het instrument, maar het is niet bekend hoe die er precies uitziet.
+* `JuridischWerkendVanaf` (optioneel): de datum waarop de wijzigingen voor het doel in werking treden. Laat dit weg als de datum niet gewijzigd is. Geef '-' of '?' als datum als de datum eerder wel bekend was maar ni niet meer.
+* `GeldigVanaf` (optioneel): de datum waarop de wijzigingen voor het doel geldig worden. Laat dit weg als de datum (nog) niet bekend is of als `JuridischWerkendVanaf` niet bekend is. Geef '-' of '?' als datum als de datum eerder wel bekend was maar ni niet meer.
+
+Alleen het bevoegd gezag (dus niet een adviesbureau) mag `JuridischWerkendVanaf` en `GeldigVanaf` wijzigen. `GeldigVanaf` kan alleen een datum hebben als `JuridischWerkendVanaf` dat ook heeft.
 
 ### Actie: Uitwisseling 
 ```
@@ -203,34 +209,6 @@ waarbij:
     * `Instrumentversie`: de versie van het instrument.
     * `JuridischUitgewerkt`: het instrument is juridisch uitgewerkt/ingetrokken.
 
-### Actie: Verwerking uitspraak rechter
-```
-        { 
-            "SoortActie": "Verwerking uitspraak rechter",
-            "Beschrijving": "<beschrijving van de actie>",
-            "UitgevoerdOp": "<begintijdstip van de actie>",
-            "Doelen": ["<identificatie van het doel>", "<identificatie van het doel>", ...],
-            "DatumUitspraak": "<datum>",
-            "Vernietigd": true | false,
-            "Instrumentversies": [
-                { "Instrumentversie": "<expression-identificatie>" },
-                { "JuridischUitgewerkt": "work-identificatie" },
-                { "Teruggetrokken": "work-identificatie" },
-                ...
-            ]
-        }
-```
-waarbij:
-* `Doelen`: de identificatie van het oude doel(en)/branch(es) waarvan de instrumentversies bijgewerkt zouden moeten worden.
-* `DatumUitspraak` geeft de datum waarop de uitspraak gedaan is.
-* `Vernietigd`: als de waarde `true` is, dan heeft de rechter het besluit vernietigd en komen alle wijzigingen en tijdstempels erin te vervallen.
-* `Instrumentversies`: aangepaste versies voor de instrumenten in de regelgeving die geldig is op de datum van `UitgevoerdOp`. De simulator weet voor welke doel(en) de versies gemaakt worden Er zijn drie mogelijke statussen:
-    * `Instrumentversie`: de versie van het instrument.
-    * `JuridischUitgewerkt`: het instrument is juridisch uitgewerkt/ingetrokken.
-    * `Teruggetrokken`: een wijziging (inclusief instelling) van het instrument is niet langer onderdeel van het eindbeeld van corresponderend met het doel.
-
-Het is niet nodig en ook niet mogelijk om instrumentversies voor de oude doelen op te geven, als de oude doelen niet meer de inwerkingtredingsdoelen van de geldende regelgeving zijn. De simulator vult onbekende instrumentversies in als dat nodig is. De simulator is niet ingericht om een wijziging van inwerkingtreding als gevolg van de uitspraak te verwerken.
-
 ### Actie: Publicatie
 ```
         { 
@@ -245,7 +223,7 @@ waarbij:
 * `Doelen`: de identificatie(s) van het doel/branch uit het project waarvan de instrumentversies in de publicatie zijn opgenomen.
 * `SoortPublicatie` geeft aan om welk soort publicatie het gaat. Keuze uit een van de waarden:
     * `Consultatie` - publicatie van een concept-besluit en/of instrumentversies die niet via STOP versiebeheer verloopt
-    * `Voorontwerp` - publicatie van een concept-ontwerpbesluit en/of instrumentversies die niet via niet via STOP versiebeheer verloopt
+    * `Voorontwerp` - publicatie van een concept-ontwerpbesluit en/of instrumentversies die niet via STOP versiebeheer verloopt
     * `Ontwerpbesluit` - publicatie van een ontwerpbesluit (via de LVBB)
     * `Besluit` - publicatie van een definitief/vastgesteld besluit (via de LVBB)
     * `Rectificatie` - publicatie van een rectificatie van het eerder gepubliceerde (ontwerp)besluit (via de LVBB)
