@@ -3,10 +3,16 @@ De Versiebeheer-simulator laat zien hoe het [STOP](https://koop.gitlab.io/STOP/v
 
 De simulator is een Python script dat toegepast wordt op een set invoerbestanden. Het resultaat is een interactieve webpagina waarin getoond wordt hoe de keten met de informatie uit de bestanden om kan gaan. De simulator laat de mogelijkheden uit het STOP versiebeheer zien. Bij het implementeren van STOP kunnen de verschillende systemen voor een andere aanpak kiezen of aanvullende eisen stellen.
 
-## Installatie
+De huidige versie is: `2022-11-12 22:21:08`.
+
+## Versiebeheer-simulator online
+
+Er is een [online](https://versiebeheer-simulator.vercel.app/) versie van de Versiebeheer-simulator waar invoerbestanden geüpload of online ingetypt kunnen worden.
+
+## Offline / eigen computer
+
 De simulator is beschikbaar via de [repository](../). Daar staan ook de instructies om de simulator te installeren.
 
-## Gebruik
 Bij het uitpakken van het [download.zip](../blob/master/download.zip) bestand wordt een map `mijn voorbeelden` gemaakt.
 
 Maak in `mijn voorbeelden` een nieuw map aan (bijvoorbeeld `eerste_scenario`) en plaats daarin de invoerbestanden voor het scenario. Voor een beschrijving van de invoerbestanden zie:
