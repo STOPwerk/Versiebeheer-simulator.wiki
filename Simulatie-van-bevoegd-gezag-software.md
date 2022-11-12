@@ -2,6 +2,7 @@ _**Deze functionaliteit is nog in ontwikkeling**_
 
 De simulator kan uitgaan van de acties die een bevoegd gezag uitvoert. De simulator berekent dan de inhoud van de [ConsolidatieInformatie](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/data_xsd_Element_data_ConsolidatieInformatie.html) module voor de aanlevering aan LVBB.
 
+STOP schrijft niet voor hoe de software van het bevoegd gezag moet werken, maar stelt wel dat de consolidatie-informatie [afleidbaar](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/consolideren_bg_versiebeheer.html) is van het intern versiebeheer als dat goed is ingericht. Voor deze simulator is een van de vele mogelijke uitvoeringen gekozen voor het intern versiebeheer, en daaruit is inderdaad de consolidatie-informatie af te leiden. De [procesbegeleiding](https://koop.gitlab.io/STOP/voorinzage/standaard-preview-b/consolideren_bg_procesbegeleiding.html) komt tot uitdrukking in de acties die gespecificeerd kunnen worden, en waarvan gecontroleerd wordt dat ze ook daadwerkelijk uit te voeren zijn.
 
 In aanvulling op de resultaten die beschreven zijn voor de [simulatie van de LVBB](Simulatie-van-de-lvbb).bevat de resultaatpagina ook:
 
@@ -29,6 +30,8 @@ De acties die in een project kunnen voorkomen:
 | [Publicatie](#actie-publicatie) | De publicatie van een besluit, mededeling of revisie via de LVBB en/of de publicatie van instrumentversies via andere systemen. |
 
 ## Beperkingen van de simulator
+
+De simulator is niet gemaakt om te demonstreren dat versiebeheer op slechts een deel van de regelgeving mogelijk is. De simulator voert versiebeheer uit op alle bekende regelingen en informatieobjecten. Als in een scenario meerdere regelingen worden beschreven, dan is niet mogelijk een project te beginnen voor slechts een van de regelingen. 
 
 De simulator kan alleen een beperkt stel acties uitvoeren. Dit zijn de acties die in de praktijk het meest zullen voorkomen. Bepaalde acties zijn bewust niet opgenomen omdat ze een correctie zijn voor iets dat beter procedureel opgelost kan worden. Bijvoorbeeld als de ontwerpbesluit voor het ene project is geschreven met de aanname dat het project na een ander project in werking treedt, maar uiteindelijk de volgorde van inwerkingtreding omgedraaid blijkt te zijn. Er is een actie nodig om de wijzigingen van het andere project uit de versie van het ene project te halen (ontvlechting in STOP). Dit kan voorkomen worden door de geen aannames te doen over de onderlinge volgorde van inwerkingtreding totdat de besluiten voor beide projecten definitief vastgesteld zijn, en daarna de (wel door de simulator ondersteunde) acties voor het overnemen van wijzigingen te gebruiken.
 
@@ -107,12 +110,7 @@ Maak een nieuw doel aan, d.w.z.  een nieuwe branch in het versiebeheer.
             "Beschrijving": "<beschrijving van de actie>",
             "UitgevoerdOp": "<begintijdstip van de actie>",
             "Doel": "<identificatie van het doel>",
-            "Uitgangssituatie": "<datum van geldige regelgeving>" of "<identificatie van een doel>",
-            "Instrumenten": [
-                "<work-identificatie>",
-                "<work-identificatie>",
-                ...
-            ]
+            "Uitgangssituatie": "<datum van geldige regelgeving>" of "<identificatie van een doel>"
         }
 ```
 waarbij:
@@ -157,6 +155,7 @@ Geef aan dat er nieuwe versies zijn gemaakt van de instrumenten, en/of dat er (g
                 { "Instrumentversie": "<expression-identificatie>" },
                 { "JuridischUitgewerkt": "work-identificatie" },
                 { "OnbekendeVersie": "work-identificatie" },
+                { "BestaatNiet": "work-identificatie" },
                 ...
             ],
             "JuridischWerkendVanaf": "<datum>",
@@ -170,6 +169,7 @@ waarbij:
     * `Instrumentversie`: de versie van het instrument.
     * `JuridischUitgewerkt`: het instrument is juridisch uitgewerkt/ingetrokken.
     * `OnbekendeVersie`: er is een nieuwe versie van het instrument, maar het is niet bekend hoe die er precies uitziet.
+    * `BestaatNiet`: er is geen versie van het instrument meer voor deze branch. Dat kan alleen als er ook voor de branches die eerder in werking treden (of zijn getreden) geen versie voor het instrument bestaat. Anders moet het instrument als juridisch uitgewerkt gemarkeerd worden.
 * `JuridischWerkendVanaf` (optioneel): de datum waarop de wijzigingen voor het doel in werking treden. Laat dit weg als de datum niet gewijzigd is. Geef '-' of '?' als datum als de datum eerder wel bekend was maar ni niet meer.
 * `GeldigVanaf` (optioneel): de datum waarop de wijzigingen voor het doel geldig worden. Laat dit weg als de datum (nog) niet bekend is of als `JuridischWerkendVanaf` niet bekend is. Geef '-' of '?' als datum als de datum eerder wel bekend was maar ni niet meer.
 
