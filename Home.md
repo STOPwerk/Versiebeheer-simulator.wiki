@@ -10,7 +10,7 @@ Het eerste deel is een webpagina (single page javascript applicatie) die de STOP
 
 De simulator demonstreert de mogelijkheden die het STOP versiebeheer biedt. Het laat zien dat het STOP versiebeheer vooral een technisch mechanisme is dat vooral door (de ontwikkelaars van) de software begrepen moet worden. Eindgebruikers kunnen onwetend gehouden worden van de technische details, in de zin dat alle benodigde functionaliteit te automatiseren is. De simulator is niet bedoeld om te laten zien hoe de software van bevoegd gezagen en de landelijke voorzieningen daadwerkelijk gaat functioneren. Bij het implementeren van STOP in de software kunnen leveranciers en eindgebruikers voor een geheel andere aanpak kiezen.
 
-De huidige versie is: `2023-07-17 22:32:05`.
+De huidige versie is: `2023-07-17 22:34:08`.
 
 ## Versiebeheer-simulator online
 
